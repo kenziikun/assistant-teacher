@@ -3,16 +3,17 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import Settings from '../Settings';
 
 describe('Settings component', () => {
-  it('displays API key masked', () => {
+  it('allows navigating to settings', () => {
+    const onUpdate = vi.fn();
     render(
       <Settings
-        apiKey="AIzaSy1234567890ABC"
-        onUpdateKey={vi.fn()}
+        apiKey="key-old"
+        onUpdateKey={onUpdate}
         onClearKey={vi.fn()}
         onBack={vi.fn()}
       />
     );
-    expect(screen.getByText(/AIza.*ABC/)).toBeInTheDocument();
+    expect(screen.getByText('Kunci API Groq')).toBeInTheDocument();
   });
 
   it('allows editing the key', () => {

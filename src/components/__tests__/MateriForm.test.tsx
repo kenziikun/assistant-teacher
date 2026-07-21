@@ -1,16 +1,16 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import MateriForm from '../MateriForm';
-import * as gemini from '../../modules/gemini';
+import * as groq from '../../modules/groq';
 
-vi.mock('../../modules/gemini', () => ({
-  callGemini: vi.fn(),
-  GEMINI_API_URL: 'https://example.com',
+vi.mock('../../modules/groq', () => ({
+  callGroq: vi.fn(),
+  GROQ_API_URL: 'https://example.com',
 }));
 
 describe('MateriForm', () => {
   beforeEach(() => {
-    vi.mocked(gemini.callGemini).mockReset();
+    vi.mocked(groq.callGroq).mockReset();
     vi.stubGlobal('localStorage', (() => {
       let store: Record<string, string> = {};
       return {
@@ -40,7 +40,7 @@ describe('MateriForm', () => {
       kosakataKunci: ['kunci A', 'kunci B'],
       ideKegiatan: ['kegiatan 1'],
     };
-    vi.mocked(gemini.callGemini).mockResolvedValueOnce(JSON.stringify(mockMateri));
+    vi.mocked(groq.callGroq).mockResolvedValueOnce(JSON.stringify(mockMateri));
     const onSaved = vi.fn();
 
     render(<MateriForm apiKey="some-key" onSaved={onSaved} />);

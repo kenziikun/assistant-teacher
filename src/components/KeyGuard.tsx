@@ -1,6 +1,6 @@
 import { useState, FormEvent } from 'react';
 import { Key, AlertCircle, Loader } from 'lucide-react';
-import { callGemini } from '../modules/gemini';
+import { callGroq } from '../modules/groq';
 
 interface KeyGuardProps {
   onSave: (key: string) => void;
@@ -22,7 +22,7 @@ export default function KeyGuard({ onSave }: KeyGuardProps) {
     setError(null);
     try {
       // Validate key with a minimal check
-      await callGemini({
+      await callGroq({
         apiKey: cleanKey,
         prompt: 'Say "ok" in JSON format: {"status": "ok"}',
       });
@@ -47,7 +47,7 @@ export default function KeyGuard({ onSave }: KeyGuardProps) {
           </div>
           <h2 className="text-2xl font-bold text-gray-900">Selamat Datang</h2>
           <p className="text-sm text-gray-600">
-            Aplikasi Asisten Guru SD Kelas 3 membutuhkan Kunci API Google Gemini untuk
+            Aplikasi Asisten Guru SD Kelas 3 membutuhkan Kunci API Groq untuk
             bekerja.
           </p>
         </div>
@@ -58,12 +58,12 @@ export default function KeyGuard({ onSave }: KeyGuardProps) {
               htmlFor="api-key"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Masukkan API Key Gemini
+              Masukkan API Key Groq
             </label>
             <input
               id="api-key"
               type="password"
-              placeholder="AIzaSy..."
+              placeholder="gsk_..."
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
               value={keyInput}
               onChange={(e) => setKeyInput(e.target.value)}
@@ -99,9 +99,9 @@ export default function KeyGuard({ onSave }: KeyGuardProps) {
             Cara mendapatkan API Key gratis:
           </h3>
           <ol className="text-xs text-gray-600 list-decimal list-inside space-y-1">
-            <li>Kunjungi Google AI Studio.</li>
-            <li>Login menggunakan akun Google Anda.</li>
-            <li>Klik tombol &quot;Get API key&quot;.</li>
+            <li>Kunjungi Groq Console Keys.</li>
+            <li>Login/Daftar menggunakan akun Anda.</li>
+            <li>Klik tombol &quot;Create API Key&quot;.</li>
             <li>Buat key baru dan salin ke kolom di atas.</li>
           </ol>
         </div>

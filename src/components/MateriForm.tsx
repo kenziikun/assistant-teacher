@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Loader, AlertCircle, Save, Check } from 'lucide-react';
-import { useGemini } from '../hooks/useGemini';
+import { useGroq } from '../hooks/useGroq';
 import { buildMateriPrompt, parseMateri } from '../modules/generate';
 import { storage } from '../modules/storage';
 import type { MateriContent, RiwayatEntry } from '../types';
@@ -20,7 +20,7 @@ export default function MateriForm({ apiKey, initial, onSaved }: MateriFormProps
   const [topik, setTopik] = useState(initial?.topik ?? '');
   const [content, setContent] = useState<MateriContent | null>(initial ?? null);
   const [saved, setSaved] = useState(false);
-  const { data, loading, error, generate, reset } = useGemini<MateriContent>(apiKey);
+  const { data, loading, error, generate, reset } = useGroq<MateriContent>(apiKey);
 
   useEffect(() => {
     if (data) {

@@ -5,7 +5,7 @@ Domain concepts for Assistant Teacher web app.
 ## Glossary
 
 ### Guru
-User of the application; a grade 3 elementary school teacher (guru SD kelas 3). Holds the Gemini API key.
+User of the application; a grade 3 elementary school teacher (guru SD kelas 3). Holds the Groq API key.
 
 ### Mata Pelajaran
 Subject taught under the Kurikulum Merdeka framework (e.g., Bahasa Indonesia, Matematika, IPAS).
@@ -29,7 +29,7 @@ A generated set of Soal along with their Kunci Jawaban.
 The answer key for a Kumpulan Soal.
 
 ### Profil Pengguna
-Local configurations including the Gemini API key, stored in the browser's local storage.
+Local configurations including the Groq API key, stored in the browser's local storage.
 
 ### Riwayat
 History of generated Materi and Kumpulan Soal saved locally.

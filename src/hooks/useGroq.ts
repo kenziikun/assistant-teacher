@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
-import { callGemini } from '../modules/gemini';
+import { callGroq } from '../modules/groq';
 
-export interface UseGeminiResult<T> {
+export interface UseGroqResult<T> {
   data: T | null;
   loading: boolean;
   error: string | null;
@@ -9,7 +9,7 @@ export interface UseGeminiResult<T> {
   reset: () => void;
 }
 
-export function useGemini<T>(apiKey: string): UseGeminiResult<T> {
+export function useGroq<T>(apiKey: string): UseGroqResult<T> {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -19,7 +19,7 @@ export function useGemini<T>(apiKey: string): UseGeminiResult<T> {
       setLoading(true);
       setError(null);
       try {
-        const text = await callGemini({ apiKey, prompt });
+        const text = await callGroq({ apiKey, prompt });
         const parsed = parser(text);
         setData(parsed);
         return parsed;

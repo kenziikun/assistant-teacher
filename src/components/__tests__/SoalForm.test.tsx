@@ -1,16 +1,16 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import SoalForm from '../SoalForm';
-import * as gemini from '../../modules/gemini';
+import * as groq from '../../modules/groq';
 
-vi.mock('../../modules/gemini', () => ({
-  callGemini: vi.fn(),
-  GEMINI_API_URL: 'https://example.com',
+vi.mock('../../modules/groq', () => ({
+  callGroq: vi.fn(),
+  GROQ_API_URL: 'https://example.com',
 }));
 
 describe('SoalForm', () => {
   beforeEach(() => {
-    vi.mocked(gemini.callGemini).mockReset();
+    vi.mocked(groq.callGroq).mockReset();
     vi.stubGlobal('localStorage', (() => {
       let store: Record<string, string> = {};
       return {
@@ -44,7 +44,7 @@ describe('SoalForm', () => {
       ],
       kunciJawaban: ['D'],
     };
-    vi.mocked(gemini.callGemini).mockResolvedValueOnce(JSON.stringify(mockSoal));
+    vi.mocked(groq.callGroq).mockResolvedValueOnce(JSON.stringify(mockSoal));
     const onSaved = vi.fn();
 
     render(<SoalForm apiKey="some-key" onSaved={onSaved} />);

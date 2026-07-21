@@ -1,18 +1,18 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useGemini } from '../useGemini';
-import { callGemini } from '../../modules/gemini';
+import { useGroq } from '../useGroq';
+import { callGroq } from '../../modules/groq';
 
-vi.mock('../../modules/gemini', () => ({
-  callGemini: vi.fn(),
-  GEMINI_API_URL: 'https://example.com',
+vi.mock('../../modules/groq', () => ({
+  callGroq: vi.fn(),
+  GROQ_API_URL: 'https://example.com',
 }));
 
-const mockCallGemini = vi.mocked(callGemini);
+const mockCallGroq = vi.mocked(callGroq);
 
-describe('useGemini', () => {
+describe('useGroq', () => {
   beforeEach(() => {
-    mockCallGemini.mockReset();
+    mockCallGroq.mockReset();
   });
 
   afterEach(() => {
@@ -20,9 +20,9 @@ describe('useGemini', () => {
   });
 
   it('returns loading then parsed data on success', async () => {
-    mockCallGemini.mockResolvedValueOnce('{"foo":"bar"}');
+    mockCallGroq.mockResolvedValueOnce('{"foo":"bar"}');
     const parser = (raw: string) => JSON.parse(raw);
-    const { result } = renderHook(() => useGemini('key-abc'));
+    const { result } = renderHook(() => useGroq('key-abc'));
 
     let promise: Promise<unknown> | undefined;
     act(() => {
@@ -38,9 +38,9 @@ describe('useGemini', () => {
   });
 
   it('exposes error message on failure', async () => {
-    mockCallGemini.mockRejectedValueOnce(new Error('boom'));
+    mockCallGroq.mockRejectedValueOnce(new Error('boom'));
     const parser = (raw: string) => raw;
-    const { result } = renderHook(() => useGemini('key-abc'));
+    const { result } = renderHook(() => useGroq('key-abc'));
     await act(async () => {
       await result.current.generate('hi', parser);
     });
@@ -50,8 +50,8 @@ describe('useGemini', () => {
   });
 
   it('reset clears state', async () => {
-    mockCallGemini.mockResolvedValueOnce('{}');
-    const { result } = renderHook(() => useGemini('key-abc'));
+    mockCallGroq.mockResolvedValueOnce('{}');
+    const { result } = renderHook(() => useGroq('key-abc'));
     await act(async () => {
       await result.current.generate('hi', (r) => r);
     });

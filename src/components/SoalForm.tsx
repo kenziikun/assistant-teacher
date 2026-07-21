@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Loader, AlertCircle, Save, Check } from 'lucide-react';
-import { useGemini } from '../hooks/useGemini';
+import { useGroq } from '../hooks/useGroq';
 import { buildSoalPrompt, parseSoal } from '../modules/generate';
 import { storage } from '../modules/storage';
 import type { KumpulanSoal, RiwayatEntry, SoalType } from '../types';
@@ -25,7 +25,7 @@ export default function SoalForm({ apiKey, initial, onSaved }: SoalFormProps) {
   const [type, setType] = useState<SoalType>(initial?.tipe ?? 'PG');
   const [kumpulan, setKumpulan] = useState<KumpulanSoal | null>(initial ?? null);
   const [saved, setSaved] = useState(false);
-  const { data, loading, error, generate, reset } = useGemini<KumpulanSoal>(apiKey);
+  const { data, loading, error, generate, reset } = useGroq<KumpulanSoal>(apiKey);
 
   useEffect(() => {
     if (data) {

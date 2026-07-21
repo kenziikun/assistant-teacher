@@ -40,7 +40,7 @@ export default function Settings({ apiKey, onUpdateKey, onClearKey, onBack }: Se
       </header>
 
       <section className="bg-white border border-gray-200 rounded-xl p-4 space-y-3 no-print">
-        <h2 className="text-sm font-semibold text-gray-900">Kunci API Gemini</h2>
+        <h2 className="text-sm font-semibold text-gray-900">Kunci API Groq</h2>
 
         {!editing ? (
           <>
@@ -116,9 +116,9 @@ export default function Settings({ apiKey, onUpdateKey, onClearKey, onBack }: Se
           Cara mendapatkan API Key
         </h3>
         <ol className="text-xs text-blue-800 list-decimal list-inside space-y-1">
-          <li>Buka Google AI Studio.</li>
-          <li>Masuk dengan akun Google Anda.</li>
-          <li>Klik &quot;Get API Key&quot; lalu buat key baru.</li>
+          <li>Buka Groq Console Keys.</li>
+          <li>Masuk dengan akun Anda.</li>
+          <li>Klik &quot;Create API Key&quot; lalu buat key baru.</li>
           <li>Salin key dan tempel di sini.</li>
         </ol>
       </section>

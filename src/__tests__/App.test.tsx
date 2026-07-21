@@ -36,6 +36,6 @@ describe('App navigation flows', () => {
     vi.mocked(storage.getProfile).mockReturnValue({ apiKey: 'some-key' });
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /pengaturan/i }));
-    expect(screen.getByText('Kunci API Gemini')).toBeInTheDocument();
+    expect(screen.getByText('Kunci API Groq')).toBeInTheDocument();
   });
 });
