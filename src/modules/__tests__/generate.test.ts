@@ -17,29 +17,35 @@ describe('generate module', () => {
 
     it('parses valid json', () => {
       const json = JSON.stringify({
-        ringkasan: 'Katak bertelur menjadi berudu.',
-        kosakataKunci: ['telur', 'berudu', 'katak'],
-        ideKegiatan: ['Gambar siklus hidup'],
+        pengantar: 'Katak bertelur menjadi berudu.',
+        subBab: [
+          {
+            judul: 'Tahap Awal',
+            konten: 'Berudu bernafas dengan insang.',
+            saranIlustrasi: 'Gambar berudu di air',
+          },
+        ],
+        kesimpulan: 'Siklus terus berputar.',
       });
       const res = parseMateri(json, 'IPAS', 'Metamorfosis');
-      expect(res.ringkasan).toBe('Katak bertelur menjadi berudu.');
-      expect(res.kosakataKunci).toEqual(['telur', 'berudu', 'katak']);
+      expect(res.pengantar).toBe('Katak bertelur menjadi berudu.');
+      expect(res.subBab[0].judul).toBe('Tahap Awal');
       expect(res.mataPelajaran).toBe('IPAS');
       expect(res.topik).toBe('Metamorfosis');
     });
 
     it('parses markdown-fenced json', () => {
-      const payload = `\`\`\`json\n{\n"ringkasan": "Katak",\n"kosakataKunci": [],\n"ideKegiatan": []\n}\n\`\`\``;
+      const payload = `\`\`\`json\n{\n"pengantar": "Katak",\n"subBab": [{"judul":"A","konten":"B","saranIlustrasi":"C"}],\n"kesimpulan": "D"\n}\n\`\`\``;
       const res = parseMateri(payload, 'IPAS', 'Metamorfosis');
-      expect(res.ringkasan).toBe('Katak');
+      expect(res.pengantar).toBe('Katak');
     });
 
     it('throws on invalid json', () => {
       expect(() => parseMateri('hello world', 'IPAS', 'Metamorfosis')).toThrow(ParseError);
     });
 
-    it('throws on missing ringkasan', () => {
-      expect(() => parseMateri('{"kosakataKunci":[],"ideKegiatan":[]}', 'IPAS', 'Metamorfosis')).toThrow(
+    it('throws on missing pengantar', () => {
+      expect(() => parseMateri('{"subBab":[],"kesimpulan":""}', 'IPAS', 'Metamorfosis')).toThrow(
         ParseError
       );
     });

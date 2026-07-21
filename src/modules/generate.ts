@@ -1,6 +1,7 @@
 import type {
   KumpulanSoal,
   MateriContent,
+  SubBab,
   SoalType,
   SoalPG,
   SoalEssay,
@@ -20,32 +21,53 @@ const FRAMEWORK = 'Kurikulum Merdeka';
 export function buildMateriPrompt(mataPelajaran: string, topik: string): string {
   return [
     `Anda adalah asisten guru ${TAHUN} (${FRAMEWORK}).`,
-    `Buatlah materi ajar dalam ${BAHASA} untuk:`,
+    `Buatlah satu materi ajar UTUH PER BAB dalam ${BAHASA} yang ditargetkan langsung untuk dibaca oleh SISWA ${TAHUN}.`,
     `Mata Pelajaran: ${mataPelajaran}`,
-    `Topik: ${topik}`,
+    `Judul Bab/Topik: ${topik}`,
     ``,
     `Spesifikasi output:`,
     `- Kembalikan JSON VALID dengan response_mime_type=application/json.`,
     `- Jangan apit output dengan blok kode markdown (\`\`\`json).`,
-    `- Struktur: { "ringkasan": string, "kosakataKunci": string[], "ideKegiatan": string[] }`,
-    `- Bahasa sederhana untuk ${TAHUN}.`,
-    `- Minimal 5 poin kosakata kunci dan 3 ide kegiatan / analogi.`,
+    `- Gunakan bahasa anak-anak yang santun, menarik, sederhana, dan mudah dimengerti anak ${TAHUN}.`,
+    `- Buatkan materi yang panjang, detail, dan mendalam (total 800 - 1500 kata).`,
+    `- Struktur JSON:`,
+    `  {`,
+    `    "pengantar": "Teks pembuka bab yang menarik rasa ingin tahu siswa.",`,
+    `    "subBab": [`,
+    `      {`,
+    `        "judul": "Nama Sub-bab A",`,
+    `        "konten": "Penjelasan materi sub-bab A secara panjang, lengkap, dan detail disertai contoh konkret sehari-hari.",`,
+    `        "saranIlustrasi": "Deskripsi gambar/ilustrasi visual bantuan untuk mempermudah siswa memahami materi sub-bab ini."`,
+    `      }`,
+    `    ],`,
+    `    "kesimpulan": "Rangkuman singkat dan menyenangkan untuk diingat siswa."`,
+    `  }`,
+    `- Buat antara 2 sampai 4 sub-bab otomatis berdasarkan kedalaman materi pelajaran tersebut.`,
   ].join('\n');
 }
 
 export function parseMateri(raw: string, mataPelajaran: string, topik: string): MateriContent {
   const obj = safeParse(raw);
-  const ringkasan = typeof obj.ringkasan === 'string' ? obj.ringkasan.trim() : '';
-  const kosakataKunci = Array.isArray(obj.kosakataKunci)
-    ? obj.kosakataKunci.filter((x: unknown) => typeof x === 'string').map((x: string) => x.trim())
-    : [];
-  const ideKegiatan = Array.isArray(obj.ideKegiatan)
-    ? obj.ideKegiatan.filter((x: unknown) => typeof x === 'string').map((x: string) => x.trim())
-    : [];
-  if (!ringkasan) {
-    throw new ParseError('Ringkasan materi kosong dari AI');
+  const pengantar = typeof obj.pengantar === 'string' ? obj.pengantar.trim() : '';
+  const kesimpulan = typeof obj.kesimpulan === 'string' ? obj.kesimpulan.trim() : '';
+  
+  const subBabRaw = Array.isArray(obj.subBab) ? obj.subBab : [];
+  const subBab: SubBab[] = subBabRaw.map((s: unknown, i: number) => {
+    const item = s as Record<string, unknown>;
+    const judul = String(item.judul ?? `Sub-bab ${i + 1}`).trim();
+    const konten = String(item.konten ?? '').trim();
+    const saranIlustrasi = String(item.saranIlustrasi ?? '').trim();
+    return { judul, konten, saranIlustrasi };
+  });
+
+  if (!pengantar) {
+    throw new ParseError('Pengantar materi kosong dari AI');
   }
-  return { mataPelajaran, topik, ringkasan, kosakataKunci, ideKegiatan };
+  if (subBab.length === 0) {
+    throw new ParseError('Daftar sub-bab materi kosong dari AI');
+  }
+
+  return { mataPelajaran, topik, pengantar, subBab, kesimpulan };
 }
 
 interface BuildSoalOptions {

@@ -27,12 +27,18 @@ export interface KumpulanSoal {
   kunciJawaban: string[];
 }
 
+export interface SubBab {
+  judul: string;
+  konten: string;
+  saranIlustrasi: string;
+}
+
 export interface MateriContent {
   mataPelajaran: string;
   topik: string;
-  ringkasan: string;
-  kosakataKunci: string[];
-  ideKegiatan: string[];
+  pengantar: string;
+  subBab: SubBab[];
+  kesimpulan: string;
 }
 
 export type RiwayatPayload =

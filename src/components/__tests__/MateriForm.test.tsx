@@ -36,9 +36,15 @@ describe('MateriForm', () => {
 
   it('runs generation flow and saves to riwayat', async () => {
     const mockMateri = {
-      ringkasan: 'Test ringkasan materi',
-      kosakataKunci: ['kunci A', 'kunci B'],
-      ideKegiatan: ['kegiatan 1'],
+      pengantar: 'Test pengantar bab',
+      subBab: [
+        {
+          judul: 'Sub-bab 1',
+          konten: 'Konten 1 detail',
+          saranIlustrasi: 'Ilustrasi 1',
+        },
+      ],
+      kesimpulan: 'Kesimpulan bab',
     };
     vi.mocked(groq.callGroq).mockResolvedValueOnce(JSON.stringify(mockMateri));
     const onSaved = vi.fn();
@@ -54,12 +60,12 @@ describe('MateriForm', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Buat Materi/i }));
 
-    const ringkasanTextarea = await screen.findByDisplayValue('Test ringkasan materi');
-    expect(ringkasanTextarea).toBeInTheDocument();
+    const pengantarTextarea = await screen.findByDisplayValue('Test pengantar bab');
+    expect(pengantarTextarea).toBeInTheDocument();
 
-    // edit ringkasan
-    fireEvent.change(ringkasanTextarea, {
-      target: { value: 'Test ringkasan materi edited' },
+    // edit pengantar
+    fireEvent.change(pengantarTextarea, {
+      target: { value: 'Test pengantar bab edited' },
     });
 
     // save

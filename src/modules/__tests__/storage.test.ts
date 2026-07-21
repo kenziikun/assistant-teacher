@@ -46,9 +46,9 @@ describe('storage module', () => {
         data: {
           mataPelajaran: 'Matematika',
           topik: 'Perkalian',
-          ringkasan: 'Banyak kali',
-          kosakataKunci: ['kali'],
-          ideKegiatan: ['hitung jari'],
+          pengantar: 'Banyak kali',
+          subBab: [],
+          kesimpulan: '',
         },
       },
     };

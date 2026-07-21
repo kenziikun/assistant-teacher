@@ -47,9 +47,9 @@ describe('RiwayatList', () => {
           data: {
             mataPelajaran: 'IPAS',
             topik: 'Fotosintesis',
-            ringkasan: 'Test',
-            kosakataKunci: [],
-            ideKegiatan: [],
+            pengantar: 'Test',
+            subBab: [],
+            kesimpulan: '',
           },
         },
       },

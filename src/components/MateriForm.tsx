@@ -128,47 +128,79 @@ export default function MateriForm({ apiKey, initial, onSaved }: MateriFormProps
           </header>
 
           <section className="bg-white border border-gray-200 rounded-xl p-4 space-y-2 avoid-break">
-            <h3 className="text-sm font-semibold text-gray-900">Ringkasan</h3>
+            <h3 className="text-sm font-semibold text-gray-900">Pengantar Bab</h3>
             <textarea
-              value={content.ringkasan}
-              onChange={(e) => setContent({ ...content, ringkasan: e.target.value })}
-              rows={5}
+              value={content.pengantar}
+              onChange={(e) => setContent({ ...content, pengantar: e.target.value })}
+              rows={4}
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm resize-y"
             />
           </section>
 
-          <section className="bg-white border border-gray-200 rounded-xl p-4 space-y-2 avoid-break">
-            <h3 className="text-sm font-semibold text-gray-900">Kosakata Kunci</h3>
-            {content.kosakataKunci.map((item, i) => (
-              <input
+          <section className="space-y-4">
+            <h3 className="text-sm font-semibold text-gray-900 px-1">Sub-bab Materi</h3>
+            {content.subBab.map((item, i) => (
+              <div
                 key={i}
-                type="text"
-                value={item}
-                onChange={(e) => {
-                  const next = [...content.kosakataKunci];
-                  next[i] = e.target.value;
-                  setContent({ ...content, kosakataKunci: next });
-                }}
-                className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm"
-              />
+                className="bg-white border border-gray-200 rounded-xl p-4 space-y-3 avoid-break"
+              >
+                <div>
+                  <label className="block text-xs font-semibold text-gray-500 mb-1">
+                    Judul Sub-bab
+                  </label>
+                  <input
+                    type="text"
+                    value={item.judul}
+                    onChange={(e) => {
+                      const next = [...content.subBab];
+                      next[i] = { ...item, judul: e.target.value };
+                      setContent({ ...content, subBab: next });
+                    }}
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-500 mb-1">
+                    Konten Materi
+                  </label>
+                  <textarea
+                    value={item.konten}
+                    onChange={(e) => {
+                      const next = [...content.subBab];
+                      next[i] = { ...item, konten: e.target.value };
+                      setContent({ ...content, subBab: next });
+                    }}
+                    rows={6}
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm resize-y"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-500 mb-1">
+                    Saran Ilustrasi Visual
+                  </label>
+                  <input
+                    type="text"
+                    value={item.saranIlustrasi}
+                    onChange={(e) => {
+                      const next = [...content.subBab];
+                      next[i] = { ...item, saranIlustrasi: e.target.value };
+                      setContent({ ...content, subBab: next });
+                    }}
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-xs italic text-gray-600 bg-gray-50"
+                  />
+                </div>
+              </div>
             ))}
           </section>
 
           <section className="bg-white border border-gray-200 rounded-xl p-4 space-y-2 avoid-break">
-            <h3 className="text-sm font-semibold text-gray-900">Ide Kegiatan</h3>
-            {content.ideKegiatan.map((item, i) => (
-              <textarea
-                key={i}
-                value={item}
-                onChange={(e) => {
-                  const next = [...content.ideKegiatan];
-                  next[i] = e.target.value;
-                  setContent({ ...content, ideKegiatan: next });
-                }}
-                rows={2}
-                className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm resize-y"
-              />
-            ))}
+            <h3 className="text-sm font-semibold text-gray-900">Kesimpulan Bab</h3>
+            <textarea
+              value={content.kesimpulan}
+              onChange={(e) => setContent({ ...content, kesimpulan: e.target.value })}
+              rows={3}
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm resize-y"
+            />
           </section>
 
           <button
