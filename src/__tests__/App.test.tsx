@@ -32,7 +32,7 @@ describe('App navigation flows', () => {
     expect(screen.getByText('Mulai cepat')).toBeInTheDocument();
   });
 
-  it('allows navigating to settings and clearing key', () => {
+  it('allows navigating to settings', () => {
     vi.mocked(storage.getProfile).mockReturnValue({ apiKey: 'some-key' });
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /pengaturan/i }));

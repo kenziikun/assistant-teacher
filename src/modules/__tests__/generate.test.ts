@@ -21,23 +21,25 @@ describe('generate module', () => {
         kosakataKunci: ['telur', 'berudu', 'katak'],
         ideKegiatan: ['Gambar siklus hidup'],
       });
-      const res = parseMateri(json);
+      const res = parseMateri(json, 'IPAS', 'Metamorfosis');
       expect(res.ringkasan).toBe('Katak bertelur menjadi berudu.');
       expect(res.kosakataKunci).toEqual(['telur', 'berudu', 'katak']);
+      expect(res.mataPelajaran).toBe('IPAS');
+      expect(res.topik).toBe('Metamorfosis');
     });
 
     it('parses markdown-fenced json', () => {
       const payload = `\`\`\`json\n{\n"ringkasan": "Katak",\n"kosakataKunci": [],\n"ideKegiatan": []\n}\n\`\`\``;
-      const res = parseMateri(payload);
+      const res = parseMateri(payload, 'IPAS', 'Metamorfosis');
       expect(res.ringkasan).toBe('Katak');
     });
 
     it('throws on invalid json', () => {
-      expect(() => parseMateri('hello world')).toThrow(ParseError);
+      expect(() => parseMateri('hello world', 'IPAS', 'Metamorfosis')).toThrow(ParseError);
     });
 
     it('throws on missing ringkasan', () => {
-      expect(() => parseMateri('{"kosakataKunci":[],"ideKegiatan":[]}')).toThrow(
+      expect(() => parseMateri('{"kosakataKunci":[],"ideKegiatan":[]}', 'IPAS', 'Metamorfosis')).toThrow(
         ParseError
       );
     });
@@ -75,6 +77,8 @@ describe('generate module', () => {
       const res = parseSoal(json, optsPG);
       expect(res.soal.length).toBe(2);
       expect(res.kunciJawaban).toEqual(['B', 'A']);
+      expect(res.mataPelajaran).toBe('Matematika');
+      expect(res.topik).toBe('Penjumlahan');
     });
 
     it('throws on mismatch count in kunciJawaban', () => {

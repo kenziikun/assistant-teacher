@@ -34,9 +34,11 @@ export default function MateriForm({ apiKey, initial, onSaved }: MateriFormProps
     setContent(null);
     reset();
     const prompt = buildMateriPrompt(mataPelajaran.trim(), topik.trim());
-    const result = await generate(prompt, parseMateri);
+    const result = await generate(prompt, (raw) =>
+      parseMateri(raw, mataPelajaran.trim(), topik.trim())
+    );
     if (result) {
-      setContent({ ...result, mataPelajaran: mataPelajaran.trim(), topik: topik.trim() });
+      setContent(result);
     }
   };
 

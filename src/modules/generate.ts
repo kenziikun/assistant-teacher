@@ -29,11 +29,11 @@ export function buildMateriPrompt(mataPelajaran: string, topik: string): string 
     `- Jangan apit output dengan blok kode markdown (\`\`\`json).`,
     `- Struktur: { "ringkasan": string, "kosakataKunci": string[], "ideKegiatan": string[] }`,
     `- Bahasa sederhana untuk ${TAHUN}.`,
-    `- Minimal 5 poin kosakata kunci dan 3 ide kegiatan.`,
+    `- Minimal 5 poin kosakata kunci dan 3 ide kegiatan / analogi.`,
   ].join('\n');
 }
 
-export function parseMateri(raw: string): MateriContent {
+export function parseMateri(raw: string, mataPelajaran: string, topik: string): MateriContent {
   const obj = safeParse(raw);
   const ringkasan = typeof obj.ringkasan === 'string' ? obj.ringkasan.trim() : '';
   const kosakataKunci = Array.isArray(obj.kosakataKunci)
@@ -45,7 +45,7 @@ export function parseMateri(raw: string): MateriContent {
   if (!ringkasan) {
     throw new ParseError('Ringkasan materi kosong dari AI');
   }
-  return { mataPelajaran: '', topik: '', ringkasan, kosakataKunci, ideKegiatan };
+  return { mataPelajaran, topik, ringkasan, kosakataKunci, ideKegiatan };
 }
 
 interface BuildSoalOptions {
@@ -121,8 +121,8 @@ export function parseSoal(raw: string, ctx: BuildSoalOptions): KumpulanSoal {
   const kunciJawaban = kunciRaw.map((k) => String(k).trim());
 
   return {
-    mataPelajaran: '',
-    topik: '',
+    mataPelajaran: ctx.mataPelajaran,
+    topik: ctx.topik,
     kesulitan: ctx.difficulty,
     tipe: ctx.type,
     soal,

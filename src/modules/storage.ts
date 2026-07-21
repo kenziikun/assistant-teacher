@@ -1,4 +1,4 @@
-import type { Profile, RiwayatEntry } from '../types';
+import type { ProfilPengguna, RiwayatEntry } from '../types';
 
 const PROFILE_KEY = 'at.profile';
 const RIWAYAT_KEY = 'at.riwayat';
@@ -29,16 +29,16 @@ function writeJson<T>(key: string, value: T): void {
 }
 
 export const storage = {
-  getProfile(): Profile | null {
+  getProfile(): ProfilPengguna | null {
     if (typeof localStorage === 'undefined') return null;
     try {
-      return readJson<Profile | null>(PROFILE_KEY, null);
+      return readJson<ProfilPengguna | null>(PROFILE_KEY, null);
     } catch {
       return null;
     }
   },
 
-  setProfile(profile: Profile): void {
+  setProfile(profile: ProfilPengguna): void {
     if (typeof localStorage === 'undefined') return;
     writeJson(PROFILE_KEY, profile);
   },

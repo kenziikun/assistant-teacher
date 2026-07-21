@@ -6,12 +6,12 @@ import MateriForm from './components/MateriForm';
 import SoalForm from './components/SoalForm';
 import RiwayatList from './components/RiwayatList';
 import { storage } from './modules/storage';
-import type { Profile, RiwayatEntry } from './types';
+import type { ProfilPengguna, RiwayatEntry } from './types';
 
 type View = 'home' | 'materi' | 'soal' | 'riwayat' | 'settings';
 
 export default function App() {
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const [profile, setProfile] = useState<ProfilPengguna | null>(null);
   const [view, setView] = useState<View>('home');
   const [openEntry, setOpenEntry] = useState<RiwayatEntry | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
@@ -44,14 +44,10 @@ export default function App() {
     window.print();
   };
 
-  if (!profile) {
-    return <KeyGuard onSave={handleSaveProfile} />;
-  }
-
   if (view === 'settings') {
     return (
       <Settings
-        apiKey={profile.apiKey}
+        apiKey={profile?.apiKey ?? ''}
         onUpdateKey={handleUpdateProfile}
         onClearKey={handleClearProfile}
         onBack={() => setView('home')}
@@ -86,7 +82,7 @@ export default function App() {
           : null;
       return (
         <MateriForm
-          apiKey={profile.apiKey}
+          apiKey={profile?.apiKey ?? ''}
           initial={initial}
           onSaved={handleSaved}
         />
@@ -99,7 +95,7 @@ export default function App() {
           : null;
       return (
         <SoalForm
-          apiKey={profile.apiKey}
+          apiKey={profile?.apiKey ?? ''}
           initial={initial}
           onSaved={handleSaved}
         />
@@ -137,6 +133,15 @@ export default function App() {
       </div>
     );
   };
+
+  // If no profile AND they are not inside settings/riwayat viewing screens, show KeyGuard
+  // Note: they can open view === 'riwayat' without profile, allowing local reading of cached entries!
+  const hasKey = !!profile?.apiKey;
+  const isViewingStored = openEntry !== null;
+
+  if (!hasKey && (view as string) !== 'riwayat' && !isViewingStored) {
+    return <KeyGuard onSave={handleSaveProfile} />;
+  }
 
   return (
     <div className="max-w-md mx-auto p-4 space-y-4">
