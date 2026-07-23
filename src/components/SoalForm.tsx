@@ -197,7 +197,10 @@ export default function SoalForm({ apiKey, initial, onSaved }: SoalFormProps) {
             <h1 className="text-lg font-bold">
               {kumpulan.mataPelajaran} — {kumpulan.topik}
             </h1>
-            <p className="text-sm">Nama: _______ Kelas: Kelas 3</p>
+            <div className="flex justify-between text-sm">
+              <span>Nama: _______ Kelas: 3 (tiga)</span>
+              <span>Guru: Mumuh Muhtar S.Pd</span>
+            </div>
           </header>
 
           <section className="bg-white border border-gray-200 rounded-xl p-4 space-y-3">
@@ -227,7 +230,7 @@ export default function SoalForm({ apiKey, initial, onSaved }: SoalFormProps) {
                   <div className="grid grid-cols-1 gap-1 pl-6">
                     {(['A', 'B', 'C', 'D'] as const).map((opt) => (
                       <div key={opt} className="flex items-center gap-2">
-                        <span className="text-xs font-semibold w-4">{opt}.</span>
+                        <span className="text-xs font-semibold w-4">{opt.toLowerCase()}.</span>
                         <input
                           type="text"
                           value={s.pilihan[opt]}

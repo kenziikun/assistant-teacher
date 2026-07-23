@@ -125,7 +125,10 @@ export default function MateriForm({ apiKey, initial, onSaved }: MateriFormProps
             <h1 className="text-lg font-bold">
               {content.mataPelajaran} — {content.topik}
             </h1>
-            <p className="text-sm text-gray-600">Materi Pembelajaran</p>
+            <div className="flex justify-between text-sm text-gray-600">
+              <span>Materi Pembelajaran</span>
+              <span>Guru: Mumuh Muhtar S.Pd</span>
+            </div>
           </header>
 
           <section className="bg-white border border-gray-200 rounded-xl p-4 space-y-2 avoid-break">
