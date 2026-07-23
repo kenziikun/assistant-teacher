@@ -11,10 +11,39 @@
 @media print {
   .no-print { display: none !important; }
   .print-only { display: block !important; }
-  body { background: #fff; }
+  body { background: #fff; color: #000; font-family: Georgia, Cambria, "Times New Roman", Times, serif; }
+  
+  /* Reset container agar full-width A4 */
+  body > #root > div,
+  .max-w-md { max-width: 100% !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
+
+  /* Hapus semua kotak (border, bg, shadow) dari section/div konten */
+  .print-page section,
+  .print-page div,
+  .print-page { 
+    border: none !important; 
+    box-shadow: none !important; 
+    background: transparent !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
   .print-page { page-break-after: always; }
   .print-page:last-child { page-break-after: auto; }
   .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+  input, textarea, select { border: none !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+
+  /* Tipografi A4 */
+  h1 { font-size: 18pt !important; font-weight: bold !important; margin-bottom: 8pt !important; }
+  h2 { font-size: 14pt !important; font-weight: bold !important; margin-bottom: 6pt !important; margin-top: 12pt !important; }
+  h3 { font-size: 12pt !important; font-weight: bold !important; margin-bottom: 4pt !important; margin-top: 10pt !important; }
+  h4 { font-size: 11pt !important; font-weight: bold !important; margin-bottom: 2pt !important; }
+  p, span, div { font-size: 11pt !important; line-height: 1.6 !important; }
+  p { margin-bottom: 10pt !important; }
+
+  @page { size: A4; margin: 2cm; }
 }
 
 @media screen {

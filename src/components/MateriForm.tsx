@@ -121,31 +121,33 @@ export default function MateriForm({ apiKey, initial, onSaved }: MateriFormProps
 
       {content && (
         <div className="space-y-4 print-page">
-          <header className="hidden print-only border-b border-gray-300 pb-2 mb-2">
+          <header className="hidden print-only border-b border-gray-300 pb-2 mb-4">
             <h1 className="text-lg font-bold">
               {content.mataPelajaran} — {content.topik}
             </h1>
+            <p className="text-sm text-gray-600">Materi Pembelajaran</p>
           </header>
 
           <section className="bg-white border border-gray-200 rounded-xl p-4 space-y-2 avoid-break">
-            <h3 className="text-sm font-semibold text-gray-900">Pengantar Bab</h3>
+            <h3 className="text-sm font-semibold text-gray-900 no-print">Pengantar Bab</h3>
             <textarea
               value={content.pengantar}
               onChange={(e) => setContent({ ...content, pengantar: e.target.value })}
               rows={4}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm resize-y"
+              className="no-print w-full px-3 py-2 border border-gray-200 rounded-lg text-sm resize-y"
             />
+            <p className="print-only text-sm whitespace-pre-wrap">{content.pengantar}</p>
           </section>
 
           <section className="space-y-4">
-            <h3 className="text-sm font-semibold text-gray-900 px-1">Sub-bab Materi</h3>
+            <h3 className="text-sm font-semibold text-gray-900 px-1 no-print">Sub-bab Materi</h3>
             {content.subBab.map((item, i) => (
               <div
                 key={i}
                 className="bg-white border border-gray-200 rounded-xl p-4 space-y-3 avoid-break"
               >
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 mb-1">
+                  <label className="block text-xs font-semibold text-gray-500 mb-1 no-print">
                     Judul Sub-bab
                   </label>
                   <input
@@ -156,11 +158,12 @@ export default function MateriForm({ apiKey, initial, onSaved }: MateriFormProps
                       next[i] = { ...item, judul: e.target.value };
                       setContent({ ...content, subBab: next });
                     }}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium"
+                    className="no-print w-full px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium"
                   />
+                  <h2 className="print-only font-bold text-gray-900">{item.judul}</h2>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 mb-1">
+                  <label className="block text-xs font-semibold text-gray-500 mb-1 no-print">
                     Konten Materi
                   </label>
                   <textarea
@@ -171,10 +174,11 @@ export default function MateriForm({ apiKey, initial, onSaved }: MateriFormProps
                       setContent({ ...content, subBab: next });
                     }}
                     rows={6}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm resize-y"
+                    className="no-print w-full px-3 py-2 border border-gray-200 rounded-lg text-sm resize-y"
                   />
+                  <p className="print-only text-sm whitespace-pre-wrap leading-relaxed text-gray-800">{item.konten}</p>
                 </div>
-                <div>
+                <div className="no-print">
                   <label className="block text-xs font-semibold text-gray-500 mb-1">
                     Saran Ilustrasi Visual
                   </label>
@@ -194,13 +198,14 @@ export default function MateriForm({ apiKey, initial, onSaved }: MateriFormProps
           </section>
 
           <section className="bg-white border border-gray-200 rounded-xl p-4 space-y-2 avoid-break">
-            <h3 className="text-sm font-semibold text-gray-900">Kesimpulan Bab</h3>
+            <h3 className="text-sm font-semibold text-gray-900 no-print">Kesimpulan Bab</h3>
             <textarea
               value={content.kesimpulan}
               onChange={(e) => setContent({ ...content, kesimpulan: e.target.value })}
               rows={3}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm resize-y"
+              className="no-print w-full px-3 py-2 border border-gray-200 rounded-lg text-sm resize-y"
             />
+            <p className="print-only text-sm whitespace-pre-wrap">{content.kesimpulan}</p>
           </section>
 
           <button

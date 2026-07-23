@@ -219,8 +219,9 @@ export default function SoalForm({ apiKey, initial, onSaved }: SoalFormProps) {
                       setKumpulan({ ...kumpulan, soal: next });
                     }}
                     rows={2}
-                    className="w-full px-2 py-1 border border-gray-200 rounded text-sm resize-y"
+                    className="no-print w-full px-2 py-1 border border-gray-200 rounded text-sm resize-y"
                   />
+                  <p className="print-only text-sm whitespace-pre-wrap flex-1">{s.pertanyaan}</p>
                 </div>
                 {kumpulan.tipe === 'PG' && 'pilihan' in s && (
                   <div className="grid grid-cols-1 gap-1 pl-6">
@@ -239,8 +240,9 @@ export default function SoalForm({ apiKey, initial, onSaved }: SoalFormProps) {
                             };
                             setKumpulan({ ...kumpulan, soal: next });
                           }}
-                          className="w-full px-2 py-1 border border-gray-200 rounded text-sm"
+                          className="no-print w-full px-2 py-1 border border-gray-200 rounded text-sm"
                         />
+                        <span className="print-only text-sm flex-1">{s.pilihan[opt]}</span>
                       </div>
                     ))}
                   </div>
@@ -249,7 +251,7 @@ export default function SoalForm({ apiKey, initial, onSaved }: SoalFormProps) {
             ))}
           </section>
 
-          <section className="bg-white border border-gray-200 rounded-xl p-4 space-y-2 avoid-break">
+          <section className="no-print bg-white border border-gray-200 rounded-xl p-4 space-y-2 avoid-break">
             <h3 className="text-sm font-semibold text-gray-900">Kunci Jawaban</h3>
             {kumpulan.kunciJawaban.map((k, i) => (
               <div key={i} className="flex items-center gap-2">
